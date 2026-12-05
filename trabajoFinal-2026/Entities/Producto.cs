@@ -11,7 +11,7 @@ public class Producto
     public string Nombre { get; set; } = string.Empty;
     public string? Descripcion { get; set; }
     public decimal Precio { get; set; }
-    public decimal Descuento { get; set; }   // porcentaje de 0 a 100
+    public decimal Descuento { get; set; }   
     public bool EsFavorito { get; set; }
     public bool HappyHour { get; set; }
     public bool Habilitado { get; set; } = true;

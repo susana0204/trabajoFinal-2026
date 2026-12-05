@@ -1,23 +1,33 @@
+using Microsoft.EntityFrameworkCore;
+using trabajoFinal_2026.Data;
+using trabajoFinal_2026.Repositories.Implementations;
+using trabajoFinal_2026.Repositories.Interfaces;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// Base de datos: registramos el DbContext en el contenedor de inyección de dependencias
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// Repositorios: "cuando alguien pida la interfaz, dale esta implementación"
+builder.Services.AddScoped<IRestauranteRepository, RestauranteRepository>();
+builder.Services.AddScoped<ICategoriaRepository, CategoriaRepository>();
+builder.Services.AddScoped<IProductoRepository, ProductoRepository>();
 
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    // Interfaz de Swagger para probar la API, leyendo el documento OpenAPI
+    app.UseSwaggerUI(o => o.SwaggerEndpoint("/openapi/v1.json", "Menu API v1"));
 }
 
 app.UseHttpsRedirection();
-
 app.UseAuthorization();
-
 app.MapControllers();
 
 app.Run();

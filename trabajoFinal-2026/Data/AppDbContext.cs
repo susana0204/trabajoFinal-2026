@@ -24,7 +24,7 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<Producto>().HasData(
             new Producto { Id = 1, Nombre = "Empanadas", Descripcion= "empanadas de carne al horno", Precio = 5000m, EsFavorito = true, CategoriaId = 1, RestauranteId = 1},
             new Producto { Id = 2, Nombre = "Ñoquis", Descripcion = "Ñoquis de papa con salsa a elección", Precio = 10000m, Descuento = 15, CategoriaId = 2, RestauranteId = 1 },
-            new Producto { Id = 1, Nombre = "Cerveza Tirada", Descripcion = "Pinta 500ml con cerveza rubia, roja o negra", Precio = 3500m, HappyHour = true, CategoriaId = 3, RestauranteId = 1 });
+            new Producto { Id = 3, Nombre = "Cerveza Tirada", Descripcion = "Pinta 500ml con cerveza rubia, roja o negra", Precio = 3500m, HappyHour = true, CategoriaId = 3, RestauranteId = 1 });
 
 
     }
