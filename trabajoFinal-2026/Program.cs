@@ -1,18 +1,11 @@
 using Microsoft.EntityFrameworkCore;
 using trabajoFinal_2026.Data;
-using trabajoFinal_2026.Repositories.Implementations;
-using trabajoFinal_2026.Repositories.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Base de datos: registramos el DbContext en el contenedor de inyección de dependencias
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
-
-// Repositorios: "cuando alguien pida la interfaz, dale esta implementación"
-builder.Services.AddScoped<IRestauranteRepository, RestauranteRepository>();
-builder.Services.AddScoped<ICategoriaRepository, CategoriaRepository>();
-builder.Services.AddScoped<IProductoRepository, ProductoRepository>();
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
