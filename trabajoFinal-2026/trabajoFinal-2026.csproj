@@ -19,8 +19,6 @@
 
     <ItemGroup>
       <Folder Include="Controllers\" />
-      <Folder Include="Models\Dtos\Requests\" />
-      <Folder Include="Models\Dtos\Responses\" />
       <Folder Include="Services\" />
     </ItemGroup>
 
