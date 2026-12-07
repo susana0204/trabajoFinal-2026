@@ -1,4 +1,7 @@
+using System.Text;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi;
 using trabajoFinal_2026.Data;
 using trabajoFinal_2026.Repositories.Implementations;
 using trabajoFinal_2026.Repositories.Interfaces;
@@ -6,6 +9,21 @@ using trabajoFinal_2026.Services.Implementations;
 using trabajoFinal_2026.Services.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
+//como el api validar los tokens
+
+builder.Services.AddAuthentication("Bearer")
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new()
+        {
+            ValidateIssuer = true,// ¿lo emitió mi API?
+            ValidateAudience = true,// ¿es para mi API?
+            ValidateIssuerSigningKey = true, // ¿la firma es válida? (nadie lo alteró)
+            ValidIssuer = builder.Configuration["Authentication:Issuer"],
+            ValidAudience = builder.Configuration["Authentication:Audience"],
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.ASCII.GetBytes(builder.Configuration["Authentication:SecretForKey"]))
+        };
+    });
 
 // Base de datos: registramos el DbContext en el contenedor de inyección de dependencias
 builder.Services.AddDbContext<AppDbContext>(options =>
@@ -18,19 +36,33 @@ builder.Services.AddScoped<IProductoService, ProductoService>();
 builder.Services.AddScoped<IRestauranteService, RestaurantService>();
 //"cuando alguien pida ICategoriaService, dale un CategoriaService
 builder.Services.AddControllers();
-builder.Services.AddOpenApi();
+// Swagger con el botón "Authorize" para pegar el token (adaptado a Swashbuckle 10 / .NET 10)
+builder.Services.AddSwaggerGen(setupAction =>
+{
+    setupAction.AddSecurityDefinition("MenuDigitalApiBearerAuth", new OpenApiSecurityScheme()
+    {
+        Type = SecuritySchemeType.Http,
+        Scheme = "Bearer",
+        Description = "Acá pegar el token generado al loguearse."
+    });
+
+    setupAction.AddSecurityRequirement(document => new OpenApiSecurityRequirement
+    {
+        [new OpenApiSecuritySchemeReference("MenuDigitalApiBearerAuth", document)] = []
+    });
+});
 
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
-    // Interfaz de Swagger para probar la API, leyendo el documento OpenAPI
-    app.UseSwaggerUI(o => o.SwaggerEndpoint("/openapi/v1.json", "Menu API v1"));
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
 app.UseHttpsRedirection();
-app.UseAuthorization();
+app.UseAuthentication();
+app.UseAuthorization();// el orden es muy importante !!!
 app.MapControllers();
 
 app.Run();
