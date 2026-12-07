@@ -16,7 +16,7 @@ public class AppDbContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Restaurante>().HasData(
-            new Restaurante { Id = 1, Nombre = "La Mira Bar", Email = "lamirabar@gmail.com", Password = "lamira1234", Direccion = "calle 123", Telefono = "341222333444" });
+            new Restaurante { Id = 1, Nombre = "La Mira Bar", Email = "lamirabar@gmail.com", Password = "AQAAAAIAAYagAAAAEDNG0oZEuN4Z+9NKYAYSnYOvxifCiiFY4N3Alk98BjO+O+HWhw+fIGBAotjlb7sprA==" /* hash de "lamira1234" */, Direccion = "calle 123", Telefono = "341222333444" });
         modelBuilder.Entity<Categoria>().HasData(
             new Categoria { Id = 1, Nombre = "Entradas", RestauranteId = 1 },
             new Categoria { Id = 2, Nombre = "Platos Principales", RestauranteId = 1 }, 

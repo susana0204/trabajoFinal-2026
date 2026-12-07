@@ -178,7 +178,7 @@ namespace trabajoFinal_2026.Migrations
                             Direccion = "calle 123",
                             Email = "lamirabar@gmail.com",
                             Nombre = "La Mira Bar",
-                            Password = "lamira1234",
+                            Password = "AQAAAAIAAYagAAAAEDNG0oZEuN4Z+9NKYAYSnYOvxifCiiFY4N3Alk98BjO+O+HWhw+fIGBAotjlb7sprA==",
                             Telefono = "341222333444"
                         });
                 });

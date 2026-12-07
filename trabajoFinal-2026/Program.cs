@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using trabajoFinal_2026.Data;
 using trabajoFinal_2026.Repositories.Implementations;
 using trabajoFinal_2026.Repositories.Interfaces;
+using trabajoFinal_2026.Services.Implementations;
+using trabajoFinal_2026.Services.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,7 +13,10 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddScoped<ICategoriaRepository, CategoriaRepository>();
 builder.Services.AddScoped<IProductoRepository, ProductRepository>();
 builder.Services.AddScoped<IRestauranteRepository, RestauranteRepository>();//registrando en el repository para el programa seba que hay repostory q puede usar
-
+builder.Services.AddScoped<ICategoriaService, CategoriaService>();
+builder.Services.AddScoped<IProductoService, ProductoService>();
+builder.Services.AddScoped<IRestauranteService, RestaurantService>();
+//"cuando alguien pida ICategoriaService, dale un CategoriaService
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
