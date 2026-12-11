@@ -1,5 +1,8 @@
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+
+using trabajoFinal_2026.Entities;
 using trabajoFinal_2026.Models.Dtos.Requests;
 using trabajoFinal_2026.Services.Interfaces;
 
@@ -12,7 +15,7 @@ public class RestaurantesController : ControllerBase
     private readonly IRestauranteService _service;
     private readonly ICategoriaService _categoriaService;
     private readonly IProductoService _productoService;
-
+    
     // Los services llegan por inyección de dependencias
     public RestaurantesController(IRestauranteService service, ICategoriaService categoriaService,
         IProductoService productoService)

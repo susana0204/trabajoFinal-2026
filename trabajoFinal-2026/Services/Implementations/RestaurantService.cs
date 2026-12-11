@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Identity;
 using trabajoFinal_2026.Entities;
 using trabajoFinal_2026.Models.Dtos.Requests;
 using trabajoFinal_2026.Models.Dtos.Responses;
@@ -9,7 +10,7 @@ namespace trabajoFinal_2026.Services.Implementations;
 public class RestaurantService : IRestauranteService
 {
     private readonly IRestauranteRepository _repository;
-
+    private readonly PasswordHasher<Restaurante> _passwordHasher = new PasswordHasher<Restaurante>();
     public RestaurantService(IRestauranteRepository repository)
     {
         _repository = repository;
@@ -53,18 +54,24 @@ public class RestaurantService : IRestauranteService
         {
             Nombre = dto.Nombre,
             Email = dto.Email,
-            Password = dto.Password,
             Direccion = dto.Direccion,
             Telefono = dto.Telefono
         };
+        restaurante.Password = _passwordHasher.HashPassword(restaurante, dto.Password);//la contraseña del restaurante es el hash de la contraseña que mandó el usuario
         Restaurante creado = _repository.AddRestaurant(restaurante);
         return ToReadDto( creado);
+        
     }
 
     public RestauranteForReadDto? Login(LoginDto dto)
     {
         var restaurante = _repository.GetByEmail(dto.Email);
-        if (restaurante == null || restaurante.Password != dto.Password)
+        if (restaurante == null)
+        {
+            return null;
+        }
+        var resultado  = _passwordHasher.VerifyHashedPassword(restaurante, restaurante.Password,dto.Password);
+        if (resultado == PasswordVerificationResult.Failed)
         {
             return null;
         }
