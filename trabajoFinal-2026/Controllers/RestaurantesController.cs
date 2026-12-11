@@ -10,11 +10,16 @@ namespace trabajoFinal_2026.Controllers;
 public class RestaurantesController : ControllerBase
 {
     private readonly IRestauranteService _service;
+    private readonly ICategoriaService _categoriaService;
+    private readonly IProductoService _productoService;
 
-    // El service llega por inyección de dependencias 
-    public RestaurantesController(IRestauranteService service)
+    // Los services llegan por inyección de dependencias
+    public RestaurantesController(IRestauranteService service, ICategoriaService categoriaService,
+        IProductoService productoService)
     {
         _service = service;
+        _categoriaService = categoriaService;
+        _productoService = productoService;
     }
 
     // GET api/restaurantes
@@ -34,6 +39,7 @@ public class RestaurantesController : ControllerBase
         {
             return NotFound();
         }
+
         return Ok(restaurante);
     }
 
@@ -46,12 +52,79 @@ public class RestaurantesController : ControllerBase
         {
             return Conflict("Ya existe un restaurante con ese email.");
         }
+
         return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
     }
 
-    // ---------- Dueño (con sesión): solo SU propia cuenta ----------
+    [HttpGet("{id}/menu")]
+    public IActionResult GetMenu(int id)
+    {
+        var restaurante = _service.GetById(id);
+        if (restaurante == null)
+        {
+            return NotFound();
+        }
 
-    // Lee el Id del restaurante logueado desde el token (la claim que pusimos en el login)
+        return Ok(_productoService.GetByRestaurante(id));
+    }
+
+    [HttpGet("{id}/categorias")]
+    public IActionResult GetCategorias(int id)
+    {
+        var restaurante = _service.GetById(id);
+        if (restaurante == null)
+        {
+            return NotFound();
+        }
+
+        return Ok(_categoriaService.GetByRestaurante(id));
+    }
+
+    [HttpGet("{id}/productos/favoritos")]
+    public IActionResult GetFavoritos(int id)
+    {
+        var restaurante = _service.GetById(id);
+        if (restaurante == null)
+        {
+            return NotFound();
+        }
+
+        return Ok(_productoService.Getfavourites(restaurante.Id));
+
+    }
+
+    [HttpGet("{id}/productos/descuentos")]
+    public IActionResult GetConDescuento(int id)
+    {
+        var restaurante = _service.GetById(id);
+        if (restaurante == null)
+        {
+            return NotFound();
+        }
+
+        return Ok(_productoService.GetCondescuento(restaurante.Id));
+    }
+
+    [HttpGet("{id}/productos")]
+    public IActionResult GetProductos(int id, int? categoriaId)// debido q puede venir un numero de catagoria o nada entonces usamos ? 
+    {
+        var restaurante = _service.GetById(id);
+        if (restaurante == null)
+        {
+            return NotFound();
+        }
+        if (categoriaId == null)
+        {
+            return Ok(_productoService.GetByRestaurante(id));
+        }
+        return Ok(_productoService.GetByCategoria(categoriaId.Value));
+        
+    }
+
+
+
+
+// Lee el Id del restaurante logueado desde el token 
     private int GetRestauranteIdDelToken()
     {
         var claim = User.Claims.FirstOrDefault(c => c.Type == "restauranteId");
@@ -83,4 +156,5 @@ public class RestaurantesController : ControllerBase
         }
         return NoContent();
     }
+    
 }
