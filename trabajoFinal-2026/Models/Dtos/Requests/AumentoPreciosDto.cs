@@ -1,6 +1,9 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace trabajoFinal_2026.Models.Dtos.Requests;
 
 public class AumentoPreciosDto
 {
-    public decimal Porcentaje { get; set; }   // ej: 10 = subir el precio en un 10%
+    [Range(0.01, 1000, ErrorMessage = "El porcentaje tiene que ser mayor a 0.")]
+    public decimal Porcentaje { get; set; }  
 }

@@ -86,10 +86,6 @@ public class ProductosController : ControllerBase
     [HttpPatch("{id}/descuento")]
     public IActionResult UpdateDescuento(int id, DescuentoDto dto)
     {
-        if (dto.Descuento < 0 || dto.Descuento > 100)
-        {
-            return BadRequest("El descuento tiene que estar entre 0 y 100.");
-        }
         int restauranteId = GetRestauranteIdDelToken();
         if (!_service.UpdateDescuento(id, restauranteId, dto))
         {
@@ -117,10 +113,6 @@ public class ProductosController : ControllerBase
     [HttpPatch("aumento-precios")]
     public IActionResult AumentarPrecios(AumentoPreciosDto dto)
     {
-        if (dto.Porcentaje <= 0)
-        {
-            return BadRequest("El porcentaje tiene que ser mayor a 0.");
-        }
         int restauranteId = GetRestauranteIdDelToken();
         _service.AumentarPrecios(restauranteId, dto);
         return NoContent();
