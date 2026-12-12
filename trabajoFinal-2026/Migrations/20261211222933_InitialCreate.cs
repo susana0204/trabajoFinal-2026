@@ -85,7 +85,7 @@ namespace trabajoFinal_2026.Migrations
             migrationBuilder.InsertData(
                 table: "Restaurantes",
                 columns: new[] { "Id", "Direccion", "Email", "Nombre", "Password", "Telefono" },
-                values: new object[] { 1, "calle 123", "lamirabar@gmail.com", "La Mira Bar", "lamira1234", "341222333444" });
+                values: new object[] { 1, "calle 123", "lamirabar@gmail.com", "La Mira Bar", "AQAAAAIAAYagAAAAEDNG0oZEuN4Z+9NKYAYSnYOvxifCiiFY4N3Alk98BjO+O+HWhw+fIGBAotjlb7sprA==", "341222333444" });
 
             migrationBuilder.InsertData(
                 table: "Categorias",

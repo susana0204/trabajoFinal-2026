@@ -10,7 +10,7 @@ using trabajoFinal_2026.Data;
 namespace trabajoFinal_2026.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261205220216_InitialCreate")]
+    [Migration("20261211222933_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -181,7 +181,7 @@ namespace trabajoFinal_2026.Migrations
                             Direccion = "calle 123",
                             Email = "lamirabar@gmail.com",
                             Nombre = "La Mira Bar",
-                            Password = "lamira1234",
+                            Password = "AQAAAAIAAYagAAAAEDNG0oZEuN4Z+9NKYAYSnYOvxifCiiFY4N3Alk98BjO+O+HWhw+fIGBAotjlb7sprA==",
                             Telefono = "341222333444"
                         });
                 });
