@@ -120,7 +120,7 @@ public class RestaurantesController : ControllerBase
         {
             return Ok(_productoService.GetByRestaurante(id));
         }
-        return Ok(_productoService.GetByCategoria(categoriaId.Value));
+        return Ok(_productoService.GetByCategoria(id, categoriaId.Value));
         
     }
 

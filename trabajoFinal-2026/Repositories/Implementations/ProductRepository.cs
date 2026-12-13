@@ -26,9 +26,9 @@ public class ProductRepository:IProductoRepository
     }
 
     // Filtro: los productos de una categoría
-    public List<Producto> GetByCategoria(int categoriaId)
+    public List<Producto> GetByCategoria(int restauranteId, int categoriaId) //filtramos los productos por categoria, solo de ese restaurante.
     {
-        return _context.Productos.Where(p => p.CategoriaId == categoriaId).ToList();
+        return _context.Productos.Where(p => p.RestauranteId == restauranteId && p.CategoriaId == categoriaId).ToList();
     }
 
     // Los favoritos de un restaurante

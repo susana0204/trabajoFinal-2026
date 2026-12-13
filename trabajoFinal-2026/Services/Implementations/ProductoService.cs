@@ -48,9 +48,9 @@ public class ProductoService:IProductoService
         return productos.Where(p => p.Habilitado).Select(ToReadDto).ToList();
     }
 
-    public List<ProductoForReadDto> GetByCategoria(int categoriaId)
+    public List<ProductoForReadDto> GetByCategoria(int restauranteId, int categoriaId)
     {
-        var productos = _repository.GetByCategoria(categoriaId);
+        var productos = _repository.GetByCategoria(restauranteId, categoriaId);
         return productos.Where(p => p.Habilitado).Select(ToReadDto).ToList();
     }
 

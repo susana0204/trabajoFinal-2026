@@ -7,7 +7,7 @@ public interface IProductoService
 {
     // Invitado
     List<ProductoForReadDto> GetByRestaurante(int restauranteId);
-    List<ProductoForReadDto> GetByCategoria(int categoriaId);
+    List<ProductoForReadDto> GetByCategoria(int restauranteId, int categoriaId);
     ProductoForReadDto? GetById(int id);
     List<ProductoForReadDto> Getfavourites(int restauranteId);
     List<ProductoForReadDto> GetCondescuento(int restauranteId);
