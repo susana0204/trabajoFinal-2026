@@ -6,7 +6,7 @@ public interface IProductoRepository
 {
     List<Producto> GetByRestaurante(int restauranteId); 
     Producto? GetProductById(int id);
-    List<Producto> GetByCategoria(int rstauranteId, int categoriaId);         
+    List<Producto> GetByCategoria(int restauranteId, int categoriaId);         
     List<Producto> GetFavoritos(int restauranteId);          
     List<Producto> GetConDescuento(int restauranteId);
     Producto AddProduct(Producto product); 
