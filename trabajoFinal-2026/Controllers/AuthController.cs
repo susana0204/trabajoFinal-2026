@@ -26,7 +26,7 @@ public class AuthController : ControllerBase
     public ActionResult Login(LoginDto loginDto)
     {
         // 1. Verificamos credenciales (lo hace el service)
-        var restaurante = _restauranteService.Login(loginDto);
+        var restaurante = _restauranteService.Login(loginDto); //con este va al RestaurantSerive (ir a implementación)
         if (restaurante is null)
         {
             return Unauthorized("Email o contraseña incorrectos."); // el email no existe o la contraseña está mal

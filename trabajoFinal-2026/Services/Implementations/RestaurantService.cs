@@ -57,7 +57,7 @@ public class RestaurantService : IRestauranteService
             Direccion = dto.Direccion,
             Telefono = dto.Telefono
         };
-        restaurante.Password = _passwordHasher.HashPassword(restaurante, dto.Password);//la contraseña del restaurante es el hash de la contraseña que mandó el usuario
+        restaurante.Password = _passwordHasher.HashPassword(restaurante, dto.Password);//hash: es el resultado de pasar la contraseña del usuario por una funcion que lo transforma en un texto disrinto: largo fijo, no se interviene. Hasheo distinto de encriptación.
         Restaurante creado = _repository.AddRestaurant(restaurante);
         return ToReadDto( creado);
         
@@ -65,12 +65,12 @@ public class RestaurantService : IRestauranteService
 
     public RestauranteForReadDto? Login(LoginDto dto)
     {
-        var restaurante = _repository.GetByEmail(dto.Email);
+        var restaurante = _repository.GetByEmail(dto.Email); //método GetByEmail (ir a implementación para ir al repo)
         if (restaurante == null)
         {
             return null;
         }
-        var resultado  = _passwordHasher.VerifyHashedPassword(restaurante, restaurante.Password,dto.Password);
+        var resultado  = _passwordHasher.VerifyHashedPassword(restaurante, restaurante.Password,dto.Password); //PasswordHasher: clase --> tiene dos métodos: uno lo usamos para registrarnos que es el HashPassword (guarda en la base el hash, NO la contraseña) y el otro es VerifyHashedPassword que se usa cuando nos logeamos (hashea la contraseña que llego con la que estaba guardada). Se le agrega un valor al azar: la sal --> si conciden ambos= Success  
         if (resultado == PasswordVerificationResult.Failed)
         {
             return null;
